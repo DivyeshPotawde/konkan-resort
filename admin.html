@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Enquiries — Konkan Resort admin</title>
+<style>
+ body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f4f1ea;color:#10211f}
+ header{background:#0f4c4a;color:#fff;padding:1rem 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+ header h1{font-size:1.1rem;margin:0;flex:1}
+ input,button{font:inherit;padding:.5rem .8rem;border:1px solid #ccc;border-radius:4px}
+ button{background:#c08b3e;color:#fff;border:0;cursor:pointer}
+ main{max-width:1000px;margin:1.5rem auto;padding:0 1rem}
+ .card{background:#fff;border-radius:6px;padding:1rem 1.2rem;margin-bottom:.8rem;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;background:#e8e2d3;padding:.15rem .5rem;border-radius:3px}
+ .meta{color:#667;font-size:.85rem}
+ #msg{color:#b23}
+</style></head><body>
+<header><h1>Konkan Resort — submissions</h1>
+ <input id="t" type="password" placeholder="Admin token" size="34"><button id="go">Load</button></header>
+<main><p id="msg"></p><div id="out"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+  $('msg').textContent='';
+  try{
+    const r=await fetch('/api/enquiries',{headers:{Authorization:'Bearer '+$('t').value.trim()}});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
+    $('out').innerHTML = j.submissions.length ? j.submissions.map(s=>`<div class="card">
+      <span class="tag">${esc(s.type)}</span> <b>${esc(s.name||s.email)}</b>
+      <div class="meta">${esc(new Date(s.receivedAt).toLocaleString())} · ${esc(s.email)} ${s.phone?'· '+esc(s.phone):''}</div>
+      ${s.type==='enquiry'?`<div class="meta">${esc(s.guests)} · arrival ${esc(s.arrival||'—')} · ${esc(s.nights)} · ${esc(s.interest)}</div><p>${esc(s.message)}</p>`:''}
+    </div>`).join('') : '<p>No submissions yet.</p>';
+  }catch(e){ $('msg').textContent='Could not load: '+e.message; }
+}
+$('go').onclick=load; $('t').addEventListener('keydown',e=>e.key==='Enter'&&load());
+</script></body></html>
