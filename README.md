@@ -103,3 +103,26 @@ Konkan Resort does not exist. The rates, reviews, staff names, phone numbers and
 a banner at the foot of every page says so. The forms validate input and show a confirmation but send nothing — there
 is no backend. The places referenced around it are real: Tarkarli, Malvan, Sindhudurg fort, the Karli backwaters,
 Amboli, and Malvani cuisine.
+
+## Backend (enquiries and newsletter)
+
+`server/server.js` is a small Node server with no dependencies. Run it with:
+
+```powershell
+node server/server.js
+```
+
+It serves the site at http://localhost:8777 and saves form submissions to `server/data/submissions.jsonl`
+(one JSON object per line, git-ignored). To read them, open http://localhost:8777/admin.html and paste the token
+from `server/data/admin-token.txt`, which is generated on first run. Set `ADMIN_TOKEN` to use your own.
+
+- `POST /api/enquiries` saves an enquiry or a newsletter signup. It validates input, limits each IP to 8 per
+  10 minutes, and drops submissions that fill the hidden `website` honeypot field.
+- `GET /api/enquiries` lists submissions and needs `Authorization: Bearer <token>`.
+
+## Hosting
+
+The static site is published with GitHub Pages at https://divyeshpotawde.github.io/konkan-resort/.
+GitHub Pages cannot run Node, so the forms there show a "no server attached" message. To make them work online,
+host `server/server.js` on a Node host (Render, Railway, Fly.io), then set `window.KONKAN_API_BASE` in
+`js/config.js` to that URL and add the site's origin to `ALLOWED_ORIGINS`.
