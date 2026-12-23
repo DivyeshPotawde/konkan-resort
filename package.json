@@ -1,0 +1,31 @@
+{
+  "name": "konkan-resort",
+  "version": "1.0.0",
+  "description": "Demo website for a fictional beachfront resort in Tarkarli, Maharashtra. A static HTML, CSS and JavaScript front end with a small Node.js MVC backend for enquiries.",
+  "private": true,
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --check server/index.js && node --check assets/js/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "resort",
+    "hotel-website",
+    "html",
+    "css",
+    "javascript",
+    "nodejs",
+    "github-pages",
+    "konkan"
+  ],
+  "author": "Divyesh Potawde",
+  "homepage": "https://divyeshpotawde.github.io/konkan-resort/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DivyeshPotawde/konkan-resort.git"
+  }
+}

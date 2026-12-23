@@ -1,3 +1,17 @@
+# Runtime data: submissions and the generated admin token
 server/data/
+
+# Dependencies and logs
 node_modules/
 *.log
+npm-debug.log*
+
+# Local environment
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

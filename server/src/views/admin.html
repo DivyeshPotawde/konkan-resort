@@ -24,7 +24,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function load(){
   $('msg').textContent='';
   try{
-    const r=await fetch('/api/enquiries',{headers:{Authorization:'Bearer '+$('t').value.trim()}});
+    const r=await fetch('/api/enquiries',{headers:{Authorization:'Bearer '+$('t').value.trim()},cache:'no-store'});
     const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
     $('out').innerHTML = j.submissions.length ? j.submissions.map(s=>`<div class="card">
       <span class="tag">${esc(s.type)}</span> <b>${esc(s.name||s.email)}</b>
